@@ -43,6 +43,27 @@ export const resolvers = {
       }
 
       applicant.statusId = statusId;
+      if (!applicant.statusHistoryIds.includes(statusId)) {
+        applicant.statusHistoryIds.push(statusId);
+      }
+
+      // Add any checklist items that apply to the new status
+      checklistItems
+        .filter((item) => item.statusIds.includes(statusId))
+        .forEach((item) => {
+          const exists = applicantChecklistEntries.some(
+            (e) => e.applicantId === applicantId && e.itemId === item.id,
+          );
+
+          if (!exists) {
+            applicantChecklistEntries.push({
+              id: `ace${applicantChecklistEntries.length + 1}`,
+              applicantId,
+              itemId: item.id,
+              completed: false,
+            });
+          }
+        });
 
       return applicant;
     },
@@ -86,7 +107,10 @@ export const resolvers = {
 
         const item = checklistItems.find((i) => i.id === entry.itemId);
 
-        return item?.statusIds.includes(applicant.statusId);
+        // show the item if it applies to ANY status the applicant has been in
+        return item?.statusIds.some((id) =>
+          applicant.statusHistoryIds.includes(id),
+        );
       }),
   },
 

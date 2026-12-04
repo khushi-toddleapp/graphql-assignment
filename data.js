@@ -92,8 +92,8 @@ export const checklistItems = [
 ];
 
 export const applicants = [
-  { id: "a1", childName: "Aarav", statusId: "s1" },
-  { id: "a2", childName: "Meera", statusId: "s7" },
+  { id: "a1", childName: "Aarav", statusId: "s1", statusHistoryIds: ["s1"] },
+  { id: "a2", childName: "Meera", statusId: "s7", statusHistoryIds: ["s7"] },
 ];
 
 export const applicantChecklistEntries = [
